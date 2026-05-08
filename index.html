@@ -1,0 +1,773 @@
+git init
+git add index.html
+git commit -m "Initial commit - EcoWeg demo"
+git branch -M main
+git remote add origin https://github.com/SENIN_KULLANICI_ADIN/ecoweg.git
+git push -u origin main
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoWeg — Trend değil gelecek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    .nav {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 0;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .logo-dot {
+      color: #10b981;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #666;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #10b981;
+    }
+
+    .nav-cta {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: #059669;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-mobile-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #1a1a1a;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: #f9f9f9;
+      border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: #666;
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover {
+      color: #10b981;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-mobile-toggle {
+        display: flex;
+      }
+
+      .mobile-menu.active {
+        display: flex;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #059669;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      color: #1a1a1a;
+      animation: fadeInUp 0.6s ease-out 0.1s both;
+    }
+
+    .hero-title em {
+      color: #10b981;
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.6s ease-out 0.2s both;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      border: 2px solid;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: white;
+      border-color: #10b981;
+    }
+
+    .btn-primary:hover {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #10b981;
+      border-color: #10b981;
+    }
+
+    .btn-secondary:hover {
+      background: #d1fae5;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero {
+        padding: 3rem 1rem;
+      }
+    }
+
+    /* SECTION */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    /* MODULES */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .module-card {
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .module-card:hover {
+      border-color: #10b981;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .module-icon {
+      width: 50px;
+      height: 50px;
+      background: #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      color: #10b981;
+      font-size: 1.5rem;
+    }
+
+    .module-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .module-card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .module-tag {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 4px solid #10b981;
+    }
+
+    .testimonial-stars {
+      color: #fbbf24;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      background: #10b981;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 600;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .testimonial-role {
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    /* PRICING */
+    .pricing-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .price-card {
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #eee;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .price-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .price-card.featured {
+      border-color: #10b981;
+      background: #f0fdf4;
+      transform: scale(1.05);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .plan-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price span {
+      font-size: 1rem;
+      color: #666;
+      font-weight: 400;
+    }
+
+    .plan-desc {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .plan-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .plan-btn:hover {
+      background: #059669;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #1a1a1a;
+      color: #ccc;
+      padding: 3rem 2rem 1rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span:first-child {
+      color: #10b981;
+    }
+
+    .footer-logo span:last-child {
+      color: #10b981;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    .footer-right {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-col-title {
+      font-weight: 600;
+      color: white;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: #10b981;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #333;
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><span class="logo-dot">Eco</span>Weg</a>
+      <div class="nav-links">
+        <a href="#modules">Biz Kimiz?</a>
+        <a href="#how">Partnerlerimiz</a>
+        <a href="#pricing">Sürdürülebilir Kalkınma Amaçları (SKA)</a>
+        <a href="#pricing">İletişim</a>
+      </div>
+      <button class="nav-cta">Üye Girişi</button>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#modules">Modüller</a>
+    <a href="#how">Topluluğumuzdan</a>
+    <a href="#pricing">Planlar</a>
+    <a href="#pricing">İletişim</a>
+    <button class="nav-cta" style="width:100%; margin-top:8px;">Katıl</button>
+  </div>
+
+  <section class="hero">
+    <div class="hero-badge">DEMO SÜRÜMÜDÜR. ÖZELLİKLERE ERİŞİM SINIRLIDIR.</div>
+    <h1 class="hero-title">
+      Yaşam tarzını değiştir,<br><em>sorumlu tüketim</em><br>topluluğunun bir parçası ol.
+    </h1>
+    <div class="hero-actions">
+      <a href="#modules" class="btn-primary">Ücretsiz Kayıt Ol</a>
+      <a href="#how" class="btn-secondary">Nasıl Çalışır?</a>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <h2 class="section-title">Nereden Başlamak İstersin?</h2>
+    <p class="section-sub">Altı etkili modül seni bekliyor</p>
+
+    <div class="modules-grid">
+      <a href="#" class="module-card">
+        <div class="module-icon">🌍</div>
+        <h3>Yaşam Tarzı Ayak İzi</h3>
+        <p>Etkini ölç, yaşam tarzını optimize et.</p>
+        <span class="module-tag">Hesaplama Modülü</span>
+      </a>
+
+      <a href="#" class="module-card">
+        <div class="module-icon">📚</div>
+        <h3>Moda Sürdürülebilirliği</h3>
+        <p>Bilgilendirici içeriklerle moda sürdürülebilirliğine ilişkin ipuçlarını al.</p>
+        <span class="module-tag">Rehber</span>
+      </a>
+
+      <a href="#" class="module-card">
+        <div class="module-icon">🎓</div>
+        <h3>Sürdürülebilirlik Okulu</h3>
+        <p>Sertifikalı eğitim programlarına erişin.</p>
+        <span class="module-tag">Sertifika Modülü</span>
+      </a>
+
+      <a href="#" class="module-card">
+        <div class="module-icon">👥</div>
+        <h3>EcoWeSocial</h3>
+        <p>Quizler, testler ve oyunlarla puan topla.</p>
+        <span class="module-tag">Sosyal Alan</span>
+      </a>
+
+      <a href="#" class="module-card">
+        <div class="module-icon">🛍️</div>
+        <h3>EcoWeg Market</h3>
+        <p>Çevre dostu ürünlerin yer aldığı sanal mağaza.</p>
+        <span class="module-tag">Sanal Mağaza</span>
+      </a>
+
+      <a href="#" class="module-card">
+        <div class="module-icon">❤️</div>
+        <h3>Bağış &amp; Paylaş</h3>
+        <p>Bağış yap ve ikinci el kıyafet paylaş.</p>
+        <span class="module-tag">Bağış ve Paylaşım</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2 class="section-title">Topluluğumuzdan</h2>
+    <p class="section-sub">Kullanıcılar ne diyor?</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Yaşam tarzımın çevresel etkisini hiç düşünmemiştim. EcoWeg sayesinde bakış açım tamamen değişti."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ZD</div>
+          <div>
+            <div class="testimonial-name">Zeynep D.</div>
+            <div class="testimonial-role">İnsan kaynakları, İzmir</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"EcoWeg Market'ten aldığım çevre dostu t-shirt favorim oldu. Hem kaliteli hem de arkasındaki hikayeyi bilmek çok güzel."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div>
+            <div class="testimonial-name">Ahmet K.</div>
+            <div class="testimonial-role">Grafiker, İstanbul</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Sürdürülebilirlik okulundaki eğitimleri tamamlayarak edindiğim dijital sertifikalar özgeçmişimi güçlendirdi."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">EY</div>
+          <div>
+            <div class="testimonial-name">Elif Y.</div>
+            <div class="testimonial-role">Üniversitesi öğrencisi, Ankara</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <h2 class="section-title">Planlar</h2>
+    <p class="section-sub">Temel planda modüllere erişim ücretsizdir.</p>
+
+    <div class="pricing-row">
+      <div class="price-card">
+        <div class="plan-name">Temel Plan</div>
+        <div class="plan-price">0₺ <span>/ay</span></div>
+        <div class="plan-desc">
+          Tüm modüller<br>
+          Temel özellikler
+        </div>
+        <button class="plan-btn">Başla</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="plan-badge">Tavsiye edilen</div>
+        <div class="plan-name">Özel Plan</div>
+        <div class="plan-price">49₺<span>/ay</span></div>
+        <div class="plan-desc">
+          Tüm modüller<br>
+          Dijital sertifika<br>
+          Hoşgeldin kutusu
+        </div>
+        <button class="plan-btn">Yükselt</button>
+      </div>      
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo"><span>Eco</span>Weg<span>.</span>co</div>
+        <p class="footer-desc">Sürdürülebilir moda platformu - ecowegproject@gmail.com</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-col">
+          <div class="footer-col-title">Sosyal Medya</div>
+          <a href="#">NSosyal</a>
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Girişim</div>
+          <a href="#">Hakkımızda</a>
+          <a href="#">Sosyal Girişimcilik</a>
+          <a href="#">İletişim</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Yasal</div>
+          <a href="#">Gizlilik</a>
+          <a href="#">Şartlar</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ecoweg.co — Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      
+      const spans = mobileToggle.querySelectorAll('span');
+      spans[0].style.transform = mobileMenu.classList.contains('active') ? 'rotate(45deg) translateY(10px)' : 'none';
+      spans[1].style.opacity = mobileMenu.classList.contains('active') ? '0' : '1';
+      spans[2].style.transform = mobileMenu.classList.contains('active') ? 'rotate(-45deg) translateY(-10px)' : 'none';
+    });
+
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        const spans = mobileToggle.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      });
+    });
+
+    document.querySelectorAll('.nav-cta, .btn-primary').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Kayıt formu burada açılacak! 🎉');
+      });
+    });
+
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Plan seçimi işlenecek! 💚');
+      });
+    });
+
+    document.querySelectorAll('.module-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Bu modül sayfasına yönlendirileceksin! 🌱');
+      });
+    });
+  </script>
+
+</body>
+</html>
